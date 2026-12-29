@@ -1,0 +1,117 @@
+---
+// Terminal-style base layout ("Prompt" concept). No web fonts, no analytics,
+// no JavaScript: everything here must work with JS off.
+import { person } from "../data/site";
+import { url } from "../lib/url";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = person.positioning } = Astro.props;
+const pageTitle = title ? `${title} · ${person.name}` : person.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0f0c" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="site">exit 0 · built with Astro · no tracking</footer>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0b0f0c;
+    --panel: #111712;
+    --ink: #d6e6d6;
+    --soft: #a9bba9;
+    --dim: #7d927d;
+    --green: #9be29b;
+    --amber: #ffc966;
+    --line: #1f2a21;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.7 var(--mono); }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, #0000 0 2px, #00000022 2px 3px);
+  }
+  a { color: var(--green); text-decoration: none; border-bottom: 1px dashed #9be29b55; }
+  a:hover, a:focus-visible { color: var(--amber); border-color: var(--amber); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .wrap { max-width: 52rem; margin: 0 auto; padding: clamp(2.5rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem); }
+
+  .window { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
+  .bar { display: flex; gap: 6px; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); align-items: center; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2c3a2e; }
+  .bar span { margin-left: auto; color: var(--dim); font-size: 12px; }
+  .term { padding: 1.2rem 1.4rem 1.6rem; }
+
+  .ps { color: var(--amber); }
+  .ps::after { content: " $ "; color: var(--dim); }
+  .out { color: var(--ink); margin: 0.2rem 0 1rem; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.15; color: var(--green); margin: 0.3rem 0 0.8rem; font-weight: 700; overflow-wrap: anywhere; }
+  .cursor { display: inline-block; width: 0.6em; height: 1.1em; background: var(--green); vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  nav.ls-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 0.4rem; }
+  nav.ls-nav a::before { content: "./"; color: var(--dim); }
+
+  section { margin-top: 4rem; scroll-margin-top: 1rem; }
+  h2 { font-size: 15px; font-weight: 400; margin-bottom: 1rem; }
+  h2 .cmd { color: var(--ink); }
+  .note { color: var(--dim); font-style: italic; font-size: 12px; }
+
+  .ls { list-style: none; display: grid; gap: 0.1rem; }
+  .ls li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--line); }
+  .ls .meta { color: var(--dim); font-size: 13px; }
+  .ls .desc { color: var(--soft); }
+  .ls b { color: var(--green); font-weight: 700; overflow-wrap: anywhere; }
+  .tag { color: var(--amber); font-size: 12px; }
+  @media (max-width: 560px) { .ls li { grid-template-columns: 1fr; gap: 0; } }
+
+  .now { border-left: 2px solid var(--amber); padding-left: 1rem; color: #c3d3c3; list-style: none; }
+  .now li::before { content: "→ "; color: var(--amber); }
+
+  article.post { color: var(--ink); }
+  article.post h2, article.post h3 { color: var(--green); font-weight: 700; margin: 2rem 0 0.6rem; font-size: 16px; }
+  article.post p, article.post ul, article.post ol, article.post pre, article.post blockquote { margin: 0 0 1rem; }
+  article.post ul, article.post ol { padding-left: 1.4rem; }
+  article.post code { color: var(--amber); }
+  article.post pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+  article.post blockquote { border-left: 2px solid var(--line); padding-left: 1rem; color: var(--soft); }
+
+  .skip { position: absolute; left: -999px; z-index: 3; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.3rem 0.6rem; }
+  footer.site { margin-top: 5rem; color: var(--dim); font-size: 13px; }
+</style>

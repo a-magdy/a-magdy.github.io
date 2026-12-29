@@ -1,0 +1,107 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+import { person, now, projects, teaching, contact } from "../data/site";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const sections = ["now", "projects", "writing", "teaching", "contact"];
+---
+
+<Base>
+  <div class="window">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{person.handle}: ~</span></div>
+    <div class="term">
+      <div><span class="ps">~</span>whoami</div>
+      <h1>{person.name}</h1>
+      <p class="out">{person.positioning} Based in {person.location}.</p>
+      <div><span class="ps">~</span>ls</div>
+      <nav class="ls-nav" aria-label="Sections">
+        {sections.map((s) => <a href={`#${s}`}>{s}</a>)}
+      </nav>
+      <div style="margin-top:1rem"><span class="ps">~</span><span class="cursor" aria-hidden="true"></span></div>
+    </div>
+  </div>
+
+  <section id="now" aria-labelledby="now-h">
+    <h2 id="now-h"><span class="ps">~</span><span class="cmd">cat now.md</span> <span class="note">updated {now.updated}</span></h2>
+    <ul class="now">
+      {now.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h"><span class="ps">~</span><span class="cmd">ls -l projects/</span></h2>
+    <ul class="ls">
+      {
+        projects.map((p) => (
+          <li>
+            <span class="meta">{p.note ?? p.language}</span>
+            <span>
+              <a href={p.url}><b>{p.name}</b></a>
+              <br />
+              <span class="desc">{p.summary}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="writing" aria-labelledby="writing-h">
+    <h2 id="writing-h"><span class="ps">~</span><span class="cmd">ls writing/ | sort -r</span></h2>
+    <ul class="ls">
+      {
+        posts.map((post) => (
+          <li>
+            <span class="meta">
+              {post.data.draft ? "soon" : post.data.date.toISOString().slice(0, 10)}
+            </span>
+            <span>
+              {post.data.draft ? (
+                <span>{post.data.title}</span>
+              ) : (
+                <a href={url(`writing/${post.id}/`)}>{post.data.title}</a>
+              )}
+              {post.data.tags.map((t) => <span class="tag"> #{t}</span>)}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="teaching" aria-labelledby="teaching-h">
+    <h2 id="teaching-h"><span class="ps">~</span><span class="cmd">ls workshops/</span></h2>
+    <ul class="ls">
+      {
+        teaching.map((t) => (
+          <li>
+            <span class="meta">Copilot</span>
+            <span>
+              <a href={t.url}><b>{t.name}</b></a>
+              <br />
+              <span class="desc">{t.summary}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h"><span class="ps">~</span><span class="cmd">cat contact</span></h2>
+    <p class="out">
+      {
+        contact.map((c, i) => (
+          <>
+            {i > 0 && " · "}
+            {c.label.toLowerCase()} <a href={c.url}>{c.url.replace(/^(https?:\/\/(www\.)?|mailto:)/, "")}</a>
+          </>
+        ))
+      }
+    </p>
+  </section>
+</Base>

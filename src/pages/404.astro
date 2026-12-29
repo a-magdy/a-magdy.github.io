@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+---
+
+<Base title="Not found">
+  <p><span class="ps">~</span>cd {"<that page>"}</p>
+  <p class="out">bash: cd: no such file or directory</p>
+  <p><a href={url()}>cd ~</a></p>
+</Base>
