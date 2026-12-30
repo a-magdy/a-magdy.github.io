@@ -5,7 +5,7 @@ export const person = {
   handle: "ahmed@cph",
   location: "Copenhagen, Denmark",
   positioning:
-    "I build developer tooling and help teams automate: GitHub Actions, Copilot and agent workflows.",
+    "I build developer tools and agent workflows that take the repetitive work off engineering teams.",
 };
 
 export const now = {
