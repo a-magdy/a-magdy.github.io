@@ -8,7 +8,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    // Drafts are listed as "coming soon" but get no page of their own.
+    // Drafts are hidden from the listing and get no page.
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
   }),

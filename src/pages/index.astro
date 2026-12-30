@@ -4,10 +4,10 @@ import Base from "../layouts/Base.astro";
 import { url } from "../lib/url";
 import { person, now, projects, teaching, contact } from "../data/site";
 
-const posts = (await getCollection("posts")).sort(
+const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
-const sections = ["now", "projects", "writing", "teaching", "contact"];
+const sections = ["now", "projects", ...(posts.length ? ["writing"] : []), "teaching", "contact"];
 ---
 
 <Base>
@@ -26,7 +26,7 @@ const sections = ["now", "projects", "writing", "teaching", "contact"];
   </div>
 
   <section id="now" aria-labelledby="now-h">
-    <h2 id="now-h"><span class="ps">~</span><span class="cmd">cat now.md</span> <span class="note">updated {now.updated}</span></h2>
+    <h2 id="now-h"><span class="ps">~</span><span class="cmd">cat now.md</span></h2>
     <ul class="now">
       {now.items.map((item) => <li>{item}</li>)}
     </ul>
@@ -50,28 +50,24 @@ const sections = ["now", "projects", "writing", "teaching", "contact"];
     </ul>
   </section>
 
-  <section id="writing" aria-labelledby="writing-h">
+  {posts.length > 0 && <section id="writing" aria-labelledby="writing-h">
     <h2 id="writing-h"><span class="ps">~</span><span class="cmd">ls writing/ | sort -r</span></h2>
     <ul class="ls">
       {
         posts.map((post) => (
           <li>
             <span class="meta">
-              {post.data.draft ? "soon" : post.data.date.toISOString().slice(0, 10)}
+              {post.data.date.toISOString().slice(0, 10)}
             </span>
             <span>
-              {post.data.draft ? (
-                <span>{post.data.title}</span>
-              ) : (
-                <a href={url(`writing/${post.id}/`)}>{post.data.title}</a>
-              )}
+              <a href={url(`writing/${post.id}/`)}>{post.data.title}</a>
               {post.data.tags.map((t) => <span class="tag"> #{t}</span>)}
             </span>
           </li>
         ))
       }
     </ul>
-  </section>
+  </section>}
 
   <section id="teaching" aria-labelledby="teaching-h">
     <h2 id="teaching-h"><span class="ps">~</span><span class="cmd">ls workshops/</span></h2>
