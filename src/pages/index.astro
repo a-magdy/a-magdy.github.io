@@ -7,7 +7,7 @@ import { person, now, projects, teaching, contact } from "../data/site";
 const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
-const sections = ["now", "projects", ...(posts.length ? ["writing"] : []), "teaching", "contact"];
+const sections = ["now", "projects", ...(posts.length ? ["writing"] : []), "workshops", "contact"];
 ---
 
 <Base>
@@ -69,13 +69,13 @@ const sections = ["now", "projects", ...(posts.length ? ["writing"] : []), "teac
     </ul>
   </section>}
 
-  <section id="teaching" aria-labelledby="teaching-h">
-    <h2 id="teaching-h"><span class="ps">~</span><span class="cmd">ls workshops/</span></h2>
+  <section id="workshops" aria-labelledby="teaching-h">
+    <h2 id="workshops-h"><span class="ps">~</span><span class="cmd">ls workshops/</span></h2>
     <ul class="ls">
       {
         teaching.map((t) => (
           <li>
-            <span class="meta">Copilot</span>
+            <span class="meta">{t.label ?? t.language}</span>
             <span>
               <a href={t.url}><b>{t.name}</b></a>
               <br />
