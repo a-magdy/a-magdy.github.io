@@ -1,6 +1,6 @@
 # a-magdy.github.io
 
-Ahmed Magdy's personal site. Static [Astro](https://astro.build) site, deployed to GitHub Pages.
+Ahmed Magdy's personal site, live at https://a-magdy.github.io. Static [Astro](https://astro.build) site, deployed to GitHub Pages.
 
 Principles: works with JS off, loads fast, no tracking, readable on phone and desktop.
 
