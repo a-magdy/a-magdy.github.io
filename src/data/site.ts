@@ -52,12 +52,6 @@ export const projects: Project[] = [
     summary: "Hands-on lab: share Copilot skills and agents across repos with APM.",
     url: gh("apm-lab"),
   },
-  {
-    name: "actions-reusable",
-    language: "Shell",
-    summary: "Reusable GitHub Actions workflows.",
-    url: gh("actions-reusable"),
-  },
 ];
 
 export const teaching: Project[] = [
