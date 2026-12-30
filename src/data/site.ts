@@ -22,6 +22,7 @@ export type Project = {
   summary: string;
   url: string;
   note?: string;
+  label?: string;
 };
 
 const gh = (repo: string) => `https://github.com/a-magdy/${repo}`;
@@ -35,7 +36,7 @@ export const projects: Project[] = [
   },
   {
     name: "revelio",
-    language: "CLI",
+    language: "Shell",
     summary: "Host-level dependency audit CLI for macOS and Linux.",
     url: gh("revelio"),
   },
@@ -47,15 +48,9 @@ export const projects: Project[] = [
   },
   {
     name: "apm-lab",
-    language: "Lab",
+    language: "HTML",
     summary: "Hands-on lab: share Copilot skills and agents across repos with APM.",
     url: gh("apm-lab"),
-  },
-  {
-    name: "actions-reusable",
-    language: "Shell",
-    summary: "Reusable GitHub Actions workflows.",
-    url: gh("actions-reusable"),
   },
 ];
 
@@ -64,12 +59,14 @@ export const teaching: Project[] = [
     name: "copilot-advanced-training",
     language: "TypeScript",
     summary: "Hands-on GitHub Copilot workshop, advanced track.",
+    label: "advanced",
     url: gh("copilot-advanced-training"),
   },
   {
     name: "copilot-intermediate-training",
     language: "TypeScript",
     summary: "Hands-on GitHub Copilot workshop, intermediate track.",
+    label: "intermediate",
     url: gh("copilot-intermediate-training"),
   },
 ];
