@@ -9,7 +9,6 @@ export const person = {
 };
 
 export const now = {
-  updated: "2026-11",
   items: [
     "Agent skills shared between Claude Code and Copilot CLI.",
     "A reproducible Mac setup: desired state vs observed state.",
@@ -29,35 +28,34 @@ const gh = (repo: string) => `https://github.com/a-magdy/${repo}`;
 
 export const projects: Project[] = [
   {
-    name: "vscode-minimal-file-path",
-    language: "TypeScript",
-    summary: "Zero-dependency active file path and diff indicator for the status bar.",
-    url: gh("vscode-minimal-file-path"),
-  },
-  {
     name: "skills",
     language: "Shell",
     summary: "Agent skills for long, multi-day sessions, shipped as one plugin to Claude Code and Copilot CLI.",
     url: gh("skills"),
   },
   {
+    name: "revelio",
+    language: "CLI",
+    summary: "Host-level dependency audit CLI for macOS and Linux.",
+    url: gh("revelio"),
+  },
+  {
+    name: "vscode-minimal-file-path",
+    language: "TypeScript",
+    summary: "Zero-dependency active file path and diff indicator for the status bar.",
+    url: gh("vscode-minimal-file-path"),
+  },
+  {
+    name: "apm-lab",
+    language: "Lab",
+    summary: "Hands-on lab: share Copilot skills and agents across repos with APM.",
+    url: gh("apm-lab"),
+  },
+  {
     name: "actions-reusable",
     language: "Shell",
     summary: "Reusable GitHub Actions workflows.",
     url: gh("actions-reusable"),
-  },
-  {
-    name: "mcp-demo",
-    language: "Go",
-    summary: "A minimal Model Context Protocol server.",
-    url: gh("mcp-demo"),
-  },
-  {
-    name: "nginx-reverse-proxy-docker",
-    language: "Docker",
-    summary: "Companion code for an article.",
-    url: gh("nginx-reverse-proxy-docker"),
-    note: "2021 · ★9",
   },
 ];
 

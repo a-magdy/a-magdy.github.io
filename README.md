@@ -36,6 +36,6 @@ draft: false
 ---
 ```
 
-Posts with `draft: true` show on the home page as "coming soon" and get no page.
+Posts with `draft: true` are hidden everywhere (no listing, no page). If every post is a draft, the Writing section is hidden.
 
 See [docs/deployment.md](docs/deployment.md) for hosting.
